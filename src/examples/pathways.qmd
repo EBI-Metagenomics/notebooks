@@ -1,6 +1,6 @@
 ---
 title: "Pathways Explorer in R"
-description: "Explore KEGG module completeness and the functions detected in an analysis."
+description: "Explore KEGG module completeness, colour one pathway map, and inspect the functions detected in an analysis."
 author:
   - Alejandra Escobar
   - Amartya Nambiar
@@ -10,6 +10,8 @@ format:
     toc: true
     code-copy: true
     code-overflow: wrap
+resources:
+  - kegg-module-to-pathway.tsv
 webr:
   packages: [jsonlite]
   cell-options:
@@ -110,30 +112,88 @@ The table shows which KOs in the module were found and which were not found in
 the analysis. A missing annotation does not necessarily mean that a function is
 absent from the community.
 
+```{ojs}
+//| echo: false
+module_map_url = new URL("kegg-module-to-pathway.tsv", window.location.href).href
+```
+
 ```{webr}
+#| input: [module_map_url]
 #| define: [module_url]
 MODULE <- "M00001"
 selected <- modules[modules$module_accession == MODULE, ]
 if (!nrow(selected)) stop("Module not found. Choose an identifier from the table.")
 cat(selected$pathway_name, "—", selected$completeness, "% complete\n")
 
-matching <- strsplit(selected$matching_ko, ",", fixed = TRUE)[[1]]
-missing <- strsplit(selected$missing_ko, ",", fixed = TRUE)[[1]]
+split_kos <- function(text) {
+  if (length(text) != 1 || is.na(text) || !nzchar(text)) return(character())
+  kos <- trimws(strsplit(text, ",", fixed = TRUE)[[1]])
+  kos[grepl("^K[0-9]+$", kos)]
+}
+kegg_color <- function(kos, hex) {
+  if (!length(kos)) return(character())
+  paste0(kos, "%09%23", hex)
+}
+
+matching <- split_kos(selected$matching_ko)
+missing <- split_kos(selected$missing_ko)
 module_kos <- data.frame(
   accession = c(matching, missing),
   status = c(rep("Matching", length(matching)), rep("Missing", length(missing)))
 )
-module_url <- paste0("https://www.kegg.jp/module/", MODULE)
+
+map_file <- tempfile()
+on.exit(unlink(map_file), add = TRUE)
+download.file(module_map_url, map_file, quiet = TRUE)
+module_maps <- read.delim(map_file, comment.char = "#")
+module_map <- NA_character_
+hits <- module_maps$pathway[module_maps$module == MODULE]
+if (length(hits)) module_map <- hits[[1]]
+
+if (is.na(module_map)) {
+  module_url <- paste0("https://www.kegg.jp/module/", MODULE)
+  cat("No pathway map is listed for this module.\n")
+} else {
+  query <- c(kegg_color(matching, "007c80"), kegg_color(missing, "d32f2f"))
+  module_url <- paste0(
+    "https://www.kegg.jp/kegg-bin/show_pathway?", module_map,
+    if (length(query)) paste0("/", paste(query, collapse = "/")) else ""
+  )
+  cat("Pathway map", module_map, "— teal KOs were found, red KOs were not.\n")
+}
 module_kos
 ```
 
+The pathway map is drawn below this cell after you run it. It is not part of the source view.
+
 ```{ojs}
 //| echo: false
-html`<a href=${module_url} target="_blank" rel="noopener">View this module’s diagram on KEGG</a>`
+map_link = Array.isArray(module_url) ? module_url[0] : module_url
+coloured_map = typeof map_link === "string" && map_link.startsWith("https://")
+{
+  const box = document.createElement("div")
+  if (!coloured_map) {
+    box.textContent = "Run the cell above to colour this module on its KEGG pathway map."
+    return box
+  }
+  const link = document.createElement("a")
+  link.href = map_link
+  link.target = "_blank"
+  link.rel = "noopener"
+  link.textContent = "Open this coloured pathway map on KEGG"
+  const frame = document.createElement("iframe")
+  frame.className = "kegg-map-frame"
+  frame.src = map_link
+  frame.title = "KEGG pathway map coloured with this analysis"
+  box.append(link, frame)
+  return box
+}
 ```
 
-The KEGG link opens the reference diagram for the selected module. It does not
-colour the diagram with this analysis's results.
+KEGG colours the pathway map for this module. Teal (`#007c80`) marks KOs found in
+the analysis, and red (`#d32f2f`) marks KOs from the module definition that were
+not found. A complete module is entirely teal. The map is chosen from
+`kegg-module-to-pathway.tsv`, sourced from [`/link/pathway/module`](https://rest.kegg.jp/link/pathway/module).
 
 ## View detected functions in KEGG Mapper
 
@@ -187,4 +247,9 @@ BiocManager::install("KEGGREST")
 
 library(KEGGREST)
 keggGet("M00001")
+keggLink("pathway", "M00001")
 ```
+
+`keggLink("pathway", MODULE)` returns the same pathway maps as
+[`/link/pathway/module`](https://rest.kegg.jp/link/pathway/module). The browser
+page reads that relationship from `kegg-module-to-pathway.tsv` instead of calling KEGG.
