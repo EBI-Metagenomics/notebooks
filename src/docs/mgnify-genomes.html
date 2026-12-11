@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="MGnify">
-<meta name="dcterms.date" content="2026-11-18">
+<meta name="dcterms.date" content="2026-12-11">
 <meta name="description" content="Description of the MGnify genomes pipelines and web resource">
 
 <title>MGnify Genomes – MGnify Resources</title>
@@ -51,7 +51,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-3da984f748224b1e0cd87e13b5fdabc6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-30ec0a16734feaac916c6d39f38dce14.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-68caa532d22f162a51a146d1b4ab2260.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -478,7 +478,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 18, 2026</p>
+      <p class="date">December 11, 2026</p>
     </div>
   </div>
   
@@ -553,17 +553,15 @@ Figure&nbsp;3: Searching for “Prevotella” genomes from all catalogues.
 </section>
 <section id="by-gene-fragment" class="level3">
 <h3 class="anchored" data-anchor-id="by-gene-fragment">By gene fragment</h3>
-<p>The ‘Gene search’ tab is a <a href="https://arxiv.org/abs/1905.09624">COmpact Bitsliced Signature index (COBS)</a> based search engine. COBS queries short sequence fragments against the species representatives of some or all genome catalogues.</p>
-<p>One or more catalogues can be selected to search against. By default, your query is compared to all current catalogues.</p>
-<p>The table of results provides the user with direct links to the matching genomes. Match statistics are shown as a count and percentage of kmers found. A score of 100% means that all of the <a href="https://en.wikipedia.org/wiki/K-mer">31-length kmers</a> in the query were found in the indexed Genome.</p>
-<p>The minimum kmer proportion is set at a default of 0.4 and can be increased or decreased within a range of 0.1-1 with the available toggle.</p>
-<div id="fig-genome-search-cobs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>The ‘Search by Gene’ tab uses <a href="https://bioinf.shenwei.me/LexicMap/">LexicMap</a> to align DNA fragments of 50–100,000 bp. Search against species representatives from one or more genome catalogues. By default, searches include all current catalogues.</p>
+<p>Set minimum sequence identity and minimum query coverage to filter results. The results table shows genome locations, taxonomy, identity, query coverage, bit scores and E-values. Higher bit scores and lower E-values indicate stronger matches. Click a genome location to open the genome annotation browser at the matched region.</p>
+<div id="fig-genome-search-lexicmap" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-genome-search-cobs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/genomes/genome-search-cobs.png" class="img-fluid figure-img">
+<div aria-describedby="fig-genome-search-lexicmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/genomes/genome-search-lexicmap.png" class="img-fluid figure-img">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genome-search-cobs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: COBS search example with table of results.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genome-search-lexicmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: LexicMap search results with matched genome locations and alignment statistics.
 </figcaption>
 </figure>
 </div>
@@ -619,7 +617,7 @@ Figure&nbsp;7: GTDB interactive taxonomy tree for a catalogue
 <p>The ‘Protein catalogue’ is clusters of all the predicted coding sequences in the genome catalogue. Separate catalogues are generated at different amino acid identity levels (100%, 95%, 90% and 50%). Data for the Protein catalogue are available at the linked FTP server location.</p>
 <section id="searching-a-catalogue" class="level3">
 <h3 class="anchored" data-anchor-id="searching-a-catalogue">Searching a catalogue</h3>
-<p>There are single-catalogue versions of the COBS and Sourmash searches available on the ‘Search by gene’ and ‘Search by MAG’ tabs, respectively. These searches work exactly the same as the cross-catalogue searches described above, except that they always search against only one catalogue.</p>
+<p>Use ‘Search by Gene’ for LexicMap searches within one catalogue. Use ‘Search by Genome’ for Sourmash searches. The controls match the cross-catalogue searches described above.</p>
 </section>
 </section>
 <section id="genome-detail" class="level2">
@@ -668,12 +666,12 @@ Figure&nbsp;9: An overview for a species representative MAG, with a pan-genome a
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{2026,
   author = {, MGnify},
   title = {MGnify {Genomes}},
-  date = {2026-11-18},
+  date = {2026-12-11},
   url = {https://docs.mgnify.org/src/docs/mgnify-genomes.html},
   langid = {en}
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-2026" class="csl-entry quarto-appendix-citeas" role="listitem">
-MGnify. 2026. <span>“MGnify Genomes.”</span> November 18. <a href="https://docs.mgnify.org/src/docs/mgnify-genomes.html">https://docs.mgnify.org/src/docs/mgnify-genomes.html</a>.
+MGnify. 2026. <span>“MGnify Genomes.”</span> December 11. <a href="https://docs.mgnify.org/src/docs/mgnify-genomes.html">https://docs.mgnify.org/src/docs/mgnify-genomes.html</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
