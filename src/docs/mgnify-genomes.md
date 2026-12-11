@@ -82,18 +82,15 @@ This is helpful to find a specific genome where the biome is irrelevant, or to f
 
 ### By gene fragment
 
-The ‘Gene search’ tab is a [COmpact Bitsliced Signature index (COBS)](https://arxiv.org/abs/1905.09624) based search engine.
-COBS queries short sequence fragments against the species representatives of some or all genome catalogues.
+The ‘Search by Gene’ tab uses [LexicMap](https://bioinf.shenwei.me/LexicMap/) to align DNA fragments of 50–100,000 bp.
+Search against species representatives from one or more genome catalogues. By default, searches include all current catalogues.
 
-One or more catalogues can be selected to search against. By default, your query is compared to all current catalogues.
+Set minimum sequence identity and minimum query coverage to filter results.
+The results table shows genome locations, taxonomy, identity, query coverage, bit scores and E-values.
+Higher bit scores and lower E-values indicate stronger matches.
+Click a genome location to open the genome annotation browser at the matched region.
 
-The table of results provides the user with direct links to the matching genomes.
-Match statistics are shown as a count and percentage of kmers found.
-A score of 100% means that all of the [31-length kmers](https://en.wikipedia.org/wiki/K-mer) in the query were found in the indexed Genome.
-
-The minimum kmer proportion is set at a default of 0.4 and can be increased or decreased within a range of 0.1-1 with the available toggle.
-
-![COBS search example with table of results.](images/genomes/genome-search-cobs.png){#fig-genome-search-cobs}
+![LexicMap search results with matched genome locations and alignment statistics.](images/genomes/genome-search-lexicmap.png){#fig-genome-search-lexicmap}
 
 ### By whole genome /  MAG
 
@@ -150,8 +147,9 @@ Data for the Protein catalogue are available at the linked FTP server location.
 
 ### Searching a catalogue
 
-There are single-catalogue versions of the COBS and Sourmash searches available on the ‘Search by gene’ and ‘Search by MAG’ tabs, respectively.
-These searches work exactly the same as the cross-catalogue searches described above, except that they always search against only one catalogue.
+Use ‘Search by Gene’ for LexicMap searches within one catalogue.
+Use ‘Search by Genome’ for Sourmash searches.
+The controls match the cross-catalogue searches described above.
 
 ## Genome detail
 
