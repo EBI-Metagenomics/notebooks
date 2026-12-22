@@ -27,6 +27,14 @@ $link-hover-decoration: underline !default;
 .cell-output {
 	background: #fbfbfb ;
   }
+.kegg-map-frame {
+  display: block;
+  width: 100%;
+  height: 820px;
+  margin-top: 0.75rem;
+  border: 1px solid #ccc;
+  background: #fff;
+}
 .study-controls {
   display: flex;
   flex-wrap: wrap;
