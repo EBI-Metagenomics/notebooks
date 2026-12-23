@@ -18,3 +18,4 @@ src/*-listing.json
 .serena/
 
 **/*.quarto_ipynb
+.mi/

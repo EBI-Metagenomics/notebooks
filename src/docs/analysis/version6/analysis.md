@@ -35,7 +35,7 @@ See [Submitting data to be assembled](assembly.md#submitting-data-to-be-assemble
 
 - Amplicon analysis - [v6.2](amplicon.md)
 - Raw-reads analysis - [v6.0](raw-reads.md)
-- Assembly annotation - [v6.0](assembly-annotation.md)
+- Assembly annotation - [v6.1](assembly-annotation.md)
 
 ## Pipeline repositories
 
@@ -70,3 +70,13 @@ Version 6.2 improved annotation support for ITS, LSU, and 5.8S-containing sequen
 #### Version 6.1 [April 2026]
 
 Version 6.1 improved completeness, reporting, and configurability. All ASVs are now published, including those without taxonomic assignments, so no detected sequence diversity is excluded. DADA2 reporting now includes selected truncation points and read counts from intermediate filtering stages, improving transparency and troubleshooting. MAPseq database selection and DADA2 execution are also more configurable, allowing the pipeline to support a wider range of datasets and analysis requirements.
+
+### Assembly Annotation Pipeline
+
+#### Version 6.1 [November 2026]
+
+Version 6.1 fixes errors in KOfam KO assignments and KO summaries, InterPro and Pfam summary counts, SanntiS biosynthetic gene cluster boundaries, and DRAM-distill results. Because of these errors, the affected data products from version 6.0 are not comparable with version 6.1. See [Data errors in v6.0](assembly-annotation.md#data-errors-in-v6.0).
+
+Version 6.1 also upgrades Genome Properties to v2.1.0, run_dbCAN to 5.2.9 with the `v5-2_9-13-2025` database, and SanntiS to 0.9.6. These upgrades can change the Genome Properties, CAZy, and biosynthetic gene cluster results. The pipeline now publishes the KOfam HMMER hits that pass the gathering thresholds, and it publishes the extracted rRNA sequences in the `rnas` directory instead of the `taxonomy` directory. The predicted CDS GFF is now sorted by contig and start position. Release `v6.1.1` restores the missing descriptions of hybrid MIBiG classes in the SanntiS summary. 
+
+For more details, see the release notes of [`v6.1.0`](https://github.com/EBI-Metagenomics/assembly-analysis-pipeline/releases/tag/v6.1.0) and [`v6.1.1`](https://github.com/EBI-Metagenomics/assembly-analysis-pipeline/releases/tag/v6.1.1).
